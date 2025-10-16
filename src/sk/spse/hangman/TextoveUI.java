@@ -1,5 +1,6 @@
 package sk.spse.hangman;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class TextoveUI {
@@ -12,6 +13,13 @@ public class TextoveUI {
     public void vypisIntro() {
         System.out.println("---------------------");
         System.out.println("Vitaj v hre Obesenec!");
+        System.out.println("---------------------");
+    }
+
+    public void vypisIntroSlovnika(Slovnik slovnik) {
+        System.out.println("---------------------");
+        System.out.printf("Zameranie slovnika: %s\n", slovnik.getKategoria());
+        System.out.printf("Velkost slovnika: %d slov\n", slovnik.getSize());
         System.out.println("---------------------");
     }
 
@@ -49,5 +57,26 @@ public class TextoveUI {
         String hadaneSlovo = scanner.nextLine();
         System.out.println("\n\n\n\n\n\n\n\n\n\n");
         return hadaneSlovo;
+    }
+
+    public String ziskajKategoriu() {
+        System.out.print("Zadaj kategoriu slovnika: ");
+        return scanner.nextLine();
+    }
+
+    public String[] ziskajSlova() {
+        System.out.println("Prazdnym riadkom ukoncis zadavanie!");
+        String[] slova = new String[1000];
+        int idx = 0;
+        while(true) {
+            System.out.print("Zadaj dalsie slovo: ");
+            String slovo = scanner.nextLine();
+            if (slovo.isBlank()) {
+                break;
+            }
+            slova[idx] = slovo;
+            idx++;
+        }
+        return Arrays.copyOf(slova, idx);
     }
 }

@@ -8,9 +8,9 @@ public class Stav {
     private String hadaneSlovo;
     private char[] uhadnuteZnaky;
 
-    public Stav(String hadaneSlovo, int pokusy) {
+    public Stav(Slovnik slovnik, int pokusy) {
         this.ostavaPokusov = pokusy;
-        this.hadaneSlovo = hadaneSlovo;
+        this.hadaneSlovo = slovnik.getSlovo();
         this.uhadnuteZnaky = new char[hadaneSlovo.length()];
         Arrays.fill(uhadnuteZnaky, '_');
         this.vyhra = false;
